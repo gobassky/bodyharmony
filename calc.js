@@ -158,24 +158,69 @@
     return { shoulder: 44, bust: w(m.bust), waist: w(m.waist), hip: w(m.hip) };
   }
   function silhouettePath(hw) {
-    var cx = SIL.cx, neck = 10;
-    var st = [
-      [58, neck], [78, neck + 1], [92, hw.shoulder], [110, hw.shoulder * 0.97], [130, hw.bust],
-      [150, hw.bust * 0.45 + hw.waist * 0.55], [176, hw.waist], [200, hw.waist * 0.32 + hw.hip * 0.68],
-      [230, hw.hip], [262, hw.hip * 0.74], [338, hw.hip * 0.40], [408, 10], [422, 14]
+    /* Fashion-croquis outline: few stations and cubic Beziers with continuous
+       tangents (G1). Bust, waist and hip use vertical tangents so those widths
+       are reached cleanly; the shoulder tangent is sloped so the figure does
+       not get a shelf. No mid-segment wiggles. */
+    var cx = SIL.cx;
+    // [y, half-width]: neck, neck base, shoulder, bust, waist, hip, mid-leg, ankle, foot
+    var pts = [
+      [60, 9.2],
+      [84, 10.0],
+      [114, hw.shoulder],
+      [138, hw.bust],
+      [178, hw.waist],
+      [228, hw.hip],
+      [312, Math.max(16, hw.hip * 0.50)],
+      [408, 9.2],
+      [422, 13.2]
     ];
-    var s = [];
-    for (var i = 0; i < st.length - 1; i++) {
-      for (var j = 0; j < 10; j++) {
-        var t = j / 10, tt = t * t * (3 - 2 * t);
-        s.push([st[i][1] + (st[i + 1][1] - st[i][1]) * tt, st[i][0] + (st[i + 1][0] - st[i][0]) * t]);
+    function side(sign) {
+      var P = pts.map(function (p) { return { x: cx + sign * p[1], y: p[0] }; });
+      var T = [], i, dy, tx;
+      for (i = 0; i < P.length; i++) {
+        if (i === 0) dy = P[1].y - P[0].y;
+        else if (i === P.length - 1) dy = P[i].y - P[i - 1].y;
+        else dy = (P[i + 1].y - P[i - 1].y) / 2;
+        tx = 0;
+        if (i === 1) tx = (P[2].x - P[1].x) * 0.5;          // start the shoulder slope from the neck
+        if (i === 2) tx = (P[3].x - P[1].x) * 0.15;         // shoulder tip: mostly down, slight lean
+        T.push({ x: tx, y: dy });
       }
+      return { P: P, T: T };
     }
-    s.push([st[st.length - 1][1], st[st.length - 1][0]]);
-    var d = ['M ' + (cx - s[0][0]).toFixed(1) + ',' + s[0][1].toFixed(1)];
-    for (var a = 1; a < s.length; a++) d.push('L ' + (cx - s[a][0]).toFixed(1) + ',' + s[a][1].toFixed(1));
-    d.push('L ' + cx.toFixed(1) + ',' + (s[s.length - 1][1] + 4).toFixed(1));
-    for (var b = s.length - 1; b >= 0; b--) d.push('L ' + (cx + s[b][0]).toFixed(1) + ',' + s[b][1].toFixed(1));
+    function down(S) {
+      var P = S.P, T = S.T, cmds = [], i;
+      for (i = 0; i < P.length - 1; i++) {
+        cmds.push(
+          'C ' + (P[i].x + T[i].x / 3).toFixed(1) + ',' + (P[i].y + T[i].y / 3).toFixed(1) + ' ' +
+          (P[i + 1].x - T[i + 1].x / 3).toFixed(1) + ',' + (P[i + 1].y - T[i + 1].y / 3).toFixed(1) + ' ' +
+          P[i + 1].x.toFixed(1) + ',' + P[i + 1].y.toFixed(1)
+        );
+      }
+      return cmds;
+    }
+    function up(S) {
+      var P = S.P, T = S.T, cmds = [], i;
+      for (i = P.length - 1; i > 0; i--) {
+        cmds.push(
+          'C ' + (P[i].x - T[i].x / 3).toFixed(1) + ',' + (P[i].y - T[i].y / 3).toFixed(1) + ' ' +
+          (P[i - 1].x + T[i - 1].x / 3).toFixed(1) + ',' + (P[i - 1].y + T[i - 1].y / 3).toFixed(1) + ' ' +
+          P[i - 1].x.toFixed(1) + ',' + P[i - 1].y.toFixed(1)
+        );
+      }
+      return cmds;
+    }
+    var L = side(-1), R = side(1);
+    var footY = L.P[L.P.length - 1].y + 4;
+    var d = ['M ' + L.P[0].x.toFixed(1) + ',' + L.P[0].y.toFixed(1)];
+    d = d.concat(down(L));
+    d.push('C ' + L.P[L.P.length - 1].x.toFixed(1) + ',' + (footY + 2).toFixed(1) + ' ' +
+      (cx - 4).toFixed(1) + ',' + footY.toFixed(1) + ' ' + cx.toFixed(1) + ',' + footY.toFixed(1));
+    d.push('C ' + (cx + 4).toFixed(1) + ',' + footY.toFixed(1) + ' ' +
+      R.P[R.P.length - 1].x.toFixed(1) + ',' + (footY + 2).toFixed(1) + ' ' +
+      R.P[R.P.length - 1].x.toFixed(1) + ',' + R.P[R.P.length - 1].y.toFixed(1));
+    d = d.concat(up(R));
     d.push('Z');
     return d.join(' ');
   }

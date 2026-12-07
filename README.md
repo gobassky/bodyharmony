@@ -7,4 +7,4 @@ A personal proportion guide as an installable web app (PWA): BMI (WHO and Asian 
 - Tests: `node --test tests/calc.test.js`; browser checks: `python tests/e2e.py http://127.0.0.1:8000` (serve this folder first).
 - Fonts (Nunito, Playfair Display) are bundled under the SIL Open Font License 1.1.
 
-(c) 2025 Gobassky
+(c) 2025 Lynn Inc

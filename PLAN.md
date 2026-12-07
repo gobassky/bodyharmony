@@ -4,7 +4,7 @@
 
 Hui approved the mockups and decided: **women only** (pink theme kept); **ideal silhouette kept** (same height and shoulders, bust = hip, waist = 70% of hip, captioned as an aesthetic reference, not a health target); **Curvaceous = (bust + hip) / (2 × waist)**; **Androgyny shows both** the tape formula `waist / sqrt(bust × hip)` and Tanner `3 × biacromial − bi-iliac` (optional bone widths; "add measurements" when missing); **BMI shows WHO and Asian bands**; **metric/imperial toggle** in the ⋮ menu (canonical metric stored; display and inputs converted, including foot length).
 
-Built as a plain HTML/CSS/JS PWA in `pwa/` (service worker cache `bodyharmony-v1`, `localStorage` key `bodyharmony.v1`, fonts bundled). Tests: `node --test tests/calc.test.js` (formulas, size lookups, validation, imperial round-trips) and `python tests/e2e.py <url>` (Playwright).
+Built as a plain HTML/CSS/JS PWA in `pwa/` (service worker cache `bodyharmony-v2` (was v1 at first publish), `localStorage` key `bodyharmony.v1`, fonts bundled). Tests: `node --test tests/calc.test.js` (formulas, size lookups, validation, imperial round-trips) and `python tests/e2e.py <url>` (Playwright).
 
 Changes from the mockup stage, found while building:
 - **CN panties** now follow ChinaFit AI's hip table (sample hip 94 cm = **L**); the mockup said M. JP and US panty letters follow Goyokikiya (94 cm = M). Retail charts disagree, so the app says "brands differ".
@@ -43,7 +43,7 @@ Disclaimer text, carried into the mockup footer with the manexboard copyright li
 
 > Body Harmony is a personal reference and visualization tool only. It does not provide medical, health, fitness, or professional advice. All calculations, indices, silhouettes, and recommendations are estimates for informational purposes. Always consult qualified professionals.
 
-Footer also reads `Body Harmony (c) 2025 Gobassky`.
+Footer also reads `Body Harmony (c) 2025 Lynn Inc` (updated from Gobassky).
 
 House style taken from manexboard: `viewport-fit=cover`, `env(safe-area-inset-*)`, sticky header (not a fixed overlay), a ⋮ overflow menu, no scrolling where possible, data only in `localStorage` later.
 

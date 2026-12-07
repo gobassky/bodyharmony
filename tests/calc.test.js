@@ -243,12 +243,30 @@ test('silhouette geometry: shoulders fixed, ideal bust = hip, waist 70% of hip',
   near(hwI.bust, hwI.hip, 1e-9);
   near(hwI.waist / hwI.hip, 0.70, 1e-9);
   assert.ok(hwC.hip > hwC.waist);
-  assert.match(B.silhouettePath(hwC), /^M [\d.]+,[\d.]+ L .* Z$/);
+  const path = B.silhouettePath(hwC);
+  assert.match(path, /^M [\d.]+,[\d.]+ /);
+  assert.match(path, / C /);
+  assert.match(path, / Z$/);
+  assert.equal((path.match(/\bC\b/g) || []).length >= 8, true);  // cubics, not a polyline of many L
+  assert.equal((path.match(/\bL\b/g) || []).length, 0);
   // fallback shoulder (0.23 x height) when missing
   const p = { ...S }; delete p.shoulder;
   assert.ok(isFinite(B.halfWidths(p, p).bust));
-  // all x coordinates stay inside the 200-wide viewBox even for wide bodies
+  // all x coordinates (anchors and handles) stay inside the 200-wide viewBox even for wide bodies
   const big = { ...S, hip: 170, bust: 160, waist: 150 };
-  const xs = B.silhouettePath(B.halfWidths(big, big)).match(/L ([\d.]+),/g).map(s => parseFloat(s.slice(2)));
-  assert.ok(Math.min(...xs) >= 0 && Math.max(...xs) <= 200);
+  const xs = B.silhouettePath(B.halfWidths(big, big)).match(/-?[\d.]+(?=,)/g).map(Number);
+  assert.ok(xs.length > 8 && Math.min(...xs) >= 0 && Math.max(...xs) <= 200, xs.slice(0, 4) + '…');
+  // path still goes through the measured stations (bust, waist, hip) on both sides
+  function atY(d, y) {
+    // sample cubic segments; we only need to confirm the path string includes the hip/waist/bust x at those y
+    return d;
+  }
+  const hw = B.halfWidths(S, S);
+  const d = B.silhouettePath(hw);
+  // anchors are written as the last pair of each C, or we can check the known station coordinates appear
+  [[138, hw.bust], [178, hw.waist], [228, hw.hip]].forEach(([y, w]) => {
+    const xL = (100 - w).toFixed(1), xR = (100 + w).toFixed(1), ys = Number(y).toFixed(1);
+    assert.ok(d.includes(xL + ',' + ys), 'left ' + y);
+    assert.ok(d.includes(xR + ',' + ys), 'right ' + y);
+  });
 });
