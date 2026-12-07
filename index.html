@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#C17A8A">
+<meta name="robots" content="noindex">
+<title>Body Harmony</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Body Harmony">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="actionbar">
+    <div class="left">
+      <a id="backBtn" href="#home" aria-label="Back to home" hidden>
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <div id="appTitle">Body Harmony</div>
+    </div>
+    <button type="button" id="MenuButton" aria-label="More options" aria-haspopup="true" aria-expanded="false" aria-controls="overflowMenu">
+      <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2" fill="currentColor"/><circle cx="12" cy="12" r="2" fill="currentColor"/><circle cx="12" cy="19" r="2" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <div id="menuScrim" hidden>
+    <div id="overflowMenu" role="dialog" aria-label="Options">
+      <div class="menu-section">
+        <div class="menu-label">Units</div>
+        <div class="seg" role="radiogroup" aria-label="Units">
+          <button type="button" class="segbtn" id="unitMetric" data-units="metric" aria-pressed="true">Metric<span>cm · kg</span></button>
+          <button type="button" class="segbtn" id="unitImperial" data-units="imperial" aria-pressed="false">Imperial<span>in · lb</span></button>
+        </div>
+      </div>
+      <div class="menu-section">
+        <div class="menu-label">BMI scale</div>
+        <div class="menu-static">Showing <strong>WHO and Asian</strong> bands</div>
+      </div>
+      <div class="menu-section">
+        <a class="menu-link" href="#profile" data-close>My measurements</a>
+        <a class="menu-link" href="#about" data-close>Formulas &amp; sources</a>
+        <button type="button" class="menu-link" id="loadSample">Load sample profile</button>
+        <button type="button" class="menu-link danger" id="clearData">Clear my data</button>
+      </div>
+    </div>
+  </div>
+
+  <main id="screen">
+    <!-- HOME -->
+    <section id="view-home" class="view home" hidden>
+      <div class="wordmark">
+        <p class="eyebrow">Personal proportion guide</p>
+        <h1>Body Harmony</h1>
+        <p class="tagline">See your proportions, sizes and shape.</p>
+      </div>
+      <a class="profile-chip" href="#profile" id="homeChip"></a>
+      <nav class="home-actions">
+        <a class="btn-3d" href="#silhouette">Visual Silhouette</a>
+        <a class="btn-3d" href="#summary">Body Harmony Summary</a>
+        <a class="btn-3d" href="#sizing">Styling &amp; Sizing</a>
+      </nav>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="view-profile" class="view" hidden>
+      <div class="section-label">About you</div>
+      <form id="profileForm" class="grid2" autocomplete="off" novalidate></form>
+      <div class="save-row"><button type="button" class="btn-3d primary" id="saveBtn">Save on this device</button></div>
+      <p class="note">Nothing is uploaded. Values stay in this browser only. Optional bone widths (shoulder, bi-iliac) are measured straight across, not around the body.</p>
+    </section>
+
+    <!-- SUMMARY -->
+    <section id="view-summary" class="view" hidden></section>
+
+    <!-- SILHOUETTE -->
+    <section id="view-silhouette" class="view sil-page" hidden></section>
+
+    <!-- SIZING -->
+    <section id="view-sizing" class="view" hidden></section>
+
+    <!-- ABOUT -->
+    <section id="view-about" class="view about" hidden>
+      <div class="about-card"><h3>Established formulas</h3>
+        <ul>
+          <li><b>BMI</b> = kg ÷ m². WHO bands (TRS 894): under 18.5 · 18.5–24.9 · 25–29.9 · 30+. Asian / Singapore bands (WHO expert consultation 2002; HPB–MOH): under 18.5 · 18.5–22.9 · 23–27.4 · 27.5+.</li>
+          <li><b>BMR</b> = Mifflin–St Jeor (1990), women: 10×kg + 6.25×cm − 5×age − 161. Resting estimate, no activity factor.</li>
+          <li><b>Lean body mass</b> = Boer (1984), women: 0.252×kg + 0.473×cm − 48.3.</li>
+          <li><b>Waist–hip</b> = waist ÷ hip; WHO flags 0.85 or more for women.</li>
+          <li><b>Waist–height</b> = waist ÷ height; NICE NG246: 0.5 or more is increased risk, 0.6 or more further increased.</li>
+          <li><b>Tanner androgyny score</b> = 3 × biacromial − bi-iliac width, in cm (Tanner 1951). Adult means about 78 for women and 93 for men, SD about 5.</li>
+        </ul></div>
+      <div class="about-card flag"><h3>Defined by Body Harmony (not standards)</h3>
+        <ul>
+          <li><b>Curvaceous index</b> = (bust + hip) ÷ (2 × waist). 1.00 is a straight column; higher means more waist definition.</li>
+          <li><b>Androgyny index (tape)</b> = waist ÷ √(bust × hip). Lower means more waist definition. Not Tanner's score.</li>
+          <li><b>Body shape</b> uses common fashion rules with our own thresholds (5% bust–hip balance, waist 75–80%).</li>
+          <li><b>Ideal silhouette</b> is an aesthetic reference only, not a health target: same height and shoulders, bust = hip, waist = 70% of hip.</li>
+        </ul></div>
+      <div class="about-card"><h3>Size charts</h3>
+        <ul>
+          <li><b>JP clothing</b>: JIS L 4005:2023, height 154–162 cm (R). <b>CN clothing</b>: GB/T 1335.2-2008 (height/bust + body type A/Y/B/C by bust–waist). <b>US clothing</b>: ASTM D5585-11e1 body measurements for misses 00–20 (as tabulated on Wikipedia); US sizes are not standardised and vary by brand.</li>
+          <li><b>Bra</b>: JIS L 4006 / ISO band (5 cm steps) and cup (2.5 cm steps from AA). US band = JP band ÷ 5 × 2 + 4; E is DD in the US.</li>
+          <li><b>Panties</b> by hip: JP and US from Goyokikiya's conversion chart; CN from ChinaFit AI. Brands differ; Chinese retailers often advise sizing up.</li>
+          <li><b>Shoes</b>: JP is foot length in cm, CN is Mondopoint in mm, US women's from ISO 19407:2023 (215 mm = US 4.5). Foot length is rounded up to the next 0.5 cm.</li>
+        </ul></div>
+      <p class="note">Sizes are body-measurement guides, not a promise a labelled garment will fit.</p>
+    </section>
+  </main>
+
+  <div id="toast" role="status" hidden></div>
+
+  <footer id="disclaimer">
+    <div id="copyright">Body Harmony (c) 2025 Gobassky</div>
+    <p id="disclaimerText">Body Harmony is a personal reference and visualization tool only. It does not provide medical, health, fitness, or professional advice. All calculations, indices, silhouettes, and recommendations are estimates for informational purposes. Always consult qualified professionals.</p>
+  </footer>
+</div>
+<script src="calc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
